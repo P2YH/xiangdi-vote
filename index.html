@@ -562,7 +562,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 -->
-</head>
+<meta name="umami-website" content="6a3a05bc-30ec-4523-b3f7-aeb711774b40"></head>
 <body>
   <header class="masthead">
     <div class="wrap head-inner">
@@ -793,8 +793,8 @@ SOFTWARE.
         <p>制作人以个人身份整理投票流程，未受居委会、选举小组或其他机构委托。本指南不代表任何机构的立场，不推荐任何参选人，也不作拉票或投票引导。请各位业主独立判断，自主行使投票权。</p>
         <h3>信息来源</h3>
         <p>预选安排根据香坻雅园小区业主委员会选举小组于 2026 年 12 月 15 日发布的公告整理。操作教程参考“津心办”平台的使用说明和界面截图。投票事项以选举小组最新公告为准，具体操作以平台实际显示为准。</p>
-        <h3>个人信息保护</h3>
-        <p>本指南不收集或存储业主的身份证号码、房产信息、短信验证码或投票内容，也不接收选票。线上认证和投票请通过官方平台完成，切勿向他人发送证件照片或验证码。</p>
+        <h3 id="privacy">个人信息保护</h3>
+        <p>本指南不收集或存储业主的身份证号码、房产信息、短信验证码或投票内容，也不接收选票。线上认证和投票请通过官方平台完成，切勿向他人发送证件照片或验证码。</p><p>本指南使用 Umami Cloud 统计各页面浏览量和估算访客数。统计请求包含页面路径，服务商会处理网络地址和浏览器信息。指南不发送网址参数、投票选择或证件信息。统计报表仅制作人可查看。启用浏览器“请勿跟踪”或全球隐私控制后，指南将停止发送统计请求。</p>
         <h3>使用与责任说明</h3>
         <p>本指南仅供参考。因公告调整、平台更新或网络故障，页面信息可能与实际情况有差异。制作人无法保证第三方平台的运行、投票提交或计票结果。各方依法应承担的责任不因本声明而免除。</p>
         <h3>咨询与纠错</h3>
@@ -839,6 +839,25 @@ SOFTWARE.
   const header = one('.masthead');
   const pages = all('[data-page]');
   const title = document.title;
+  const website = one('meta[name="umami-website"]')?.content;
+  let lastPage;
+  function recordView(page) {
+    if (!website || location.origin !== 'https://p2yh.github.io' ||
+        !['/xiangdi-vote/', '/xiangdi-vote/index.html'].includes(location.pathname) ||
+        navigator.doNotTrack === '1' || navigator.globalPrivacyControl ||
+        page === lastPage || !window.fetch) return;
+    lastPage = page;
+    // Only use a resolved page ID. A shared URL may include private query or hash data.
+    const url = '/xiangdi-vote/' + (page.id === 'notice' ? '' : '#' + page.id);
+    fetch('https://gateway.umami.is/api/send', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer',
+      keepalive: true,
+      body: JSON.stringify({type:'event', payload:{website,hostname:location.hostname,url}})
+    }).catch(() => {});
+  }
   function route() {
     const id = location.hash.slice(1);
     const substep = tabs.findIndex(tab => tab.hash === location.hash);
@@ -858,6 +877,7 @@ SOFTWARE.
     heading.tabIndex = -1;
     heading.focus({preventScroll:true});
     window.scrollTo(0,0);
+    recordView(page);
   }
   const tabs = all('.step-links a');
   const panels = all('.step');
