@@ -164,7 +164,10 @@ details[open] svg { transform:rotate(180deg) }
 details p { padding:0 3em 18px 0; color:var(--muted); line-height:1.9 }
 footer { padding:32px 0; background:var(--paper) }
 .foot-inner { gap:24px }
-.foot-inner strong span { display:inline-block }
+.disclaimer-link { display:inline-flex; align-items:center; gap:5px; min-height:36px; font-size:14px; color:var(--deep); font-weight:600 }
+.disclaimer-link:hover { text-decoration:underline }
+body:has(#disclaimer:not([hidden])) .disclaimer-link { display:none }
+.reading .disclosure { background:#fff5ef; padding:15px 18px; border-left:3px solid var(--red); border-radius:4px }
 .foot-call { white-space:nowrap }
 .foot-inner p { color:var(--muted); font-size:14px; margin-top:4px }
 .foot-call { gap:9px; margin-left:auto; font-weight:600; color:var(--red) }
@@ -468,7 +471,8 @@ h1:focus,h2:focus { outline:none }
   .option { padding:9px 12px; gap:16px }
   .option img { width:63px }
   .home .foot-inner { display:block }
-  .home .foot-call,.home .foot-inner p { display:none }
+  .home .foot-call { display:none }
+  .foot-inner p { text-wrap:balance }
   .home footer { margin-top:12px; padding-block:10px; text-align:center }
   .home .foot-inner strong { font-size:14px; color:var(--muted); font-weight:500 }
 }
@@ -782,6 +786,20 @@ SOFTWARE.
         <h3>结果公示</h3>
         <p>投票结束后由选举小组现场开箱计票，预选结果在小区公告栏公示。本次预选不直接选举业委会委员。</p>
       </article>
+      <article id="disclaimer" data-page="" class="reading">
+        <h2>免责声明</h2>
+        <p class="disclosure">本指南由香坻雅园业主<strong>张金鹏</strong>个人公益制作。<strong>张金鹏是本次预选的参选人员之一。</strong></p>
+        <h3>制作性质与利益关系</h3>
+        <p>制作人以个人身份整理投票流程，未受居委会、选举小组或其他机构委托。本指南不代表任何机构的立场，不推荐任何参选人，也不作拉票或投票引导。请各位业主独立判断，自主行使投票权。</p>
+        <h3>信息来源</h3>
+        <p>预选安排根据香坻雅园小区业主委员会选举小组于 2026 年 12 月 15 日发布的公告整理。操作教程参考“津心办”平台的使用说明和界面截图。投票事项以选举小组最新公告为准，具体操作以平台实际显示为准。</p>
+        <h3>个人信息保护</h3>
+        <p>本指南不收集或存储业主的身份证号码、房产信息、短信验证码或投票内容，也不接收选票。线上认证和投票请通过官方平台完成，切勿向他人发送证件照片或验证码。</p>
+        <h3>使用与责任说明</h3>
+        <p>本指南仅供参考。因公告调整、平台更新或网络故障，页面信息可能与实际情况有差异。制作人无法保证第三方平台的运行、投票提交或计票结果。各方依法应承担的责任不因本声明而免除。</p>
+        <h3>咨询与纠错</h3>
+        <p>投票资格、时间、地点、规则及结果等具体事宜，请咨询居委会。公告咨询电话为 <a class="number" href="tel:02229908681">022-29908681</a>。如发现指南有误，欢迎向制作人指出具体页面和内容，便于核对更正。</p>
+      </article>
       <div id="originals">
         <h2>系统使用说明</h2>
         
@@ -793,8 +811,9 @@ SOFTWARE.
   <footer>
     <div class="wrap foot-inner">
       <div>
-        <strong>本指南由业主张金鹏个人制作，<span>具体事宜请咨询居委会。</span></strong>
-        <p>投票安排以香坻雅园小区业主委员会选举小组于 2026 年 12 月 15 日发布的公告为准。</p>
+        <strong>本指南制作人：张金鹏（本小区业主）</strong>
+        <p>个人公益制作，仅供参考。具体事宜请咨询居委会，以正式公告为准。</p>
+        <a class="disclaimer-link" href="#disclaimer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>查看完整免责声明<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg></a>
       </div>
       <a class="foot-call" href="tel:02229908681"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg>咨询电话 022-29908681</a>
       <a href="#notice" title="返回首页" class="top" aria-label="返回首页"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></a>
